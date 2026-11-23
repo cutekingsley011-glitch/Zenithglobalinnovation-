@@ -6,6 +6,7 @@ export interface SeoJobEntry {
   title: string;
   url: string;
   focus?: string;
+  seoTitleSuffix?: string;
   metaDescription?: string;
   description: string;
   datePosted: string;
@@ -78,10 +79,21 @@ export function renderJobDetailHtml(job: SeoJobEntry, options?: { isDev?: boolea
   const salaryFormatted = `$${minPay.toLocaleString()}–$${maxPay.toLocaleString()} USD/yr`;
   const empTypeLabel = job.employmentType === 'CONTRACTOR' ? 'Contract · 100% Remote' : 'Full-time · 100% Remote';
 
-  const pageTitle = `${job.title} – Remote (${salaryFormatted}) | Zenith Global Innovation`;
+  const suffixPart = job.seoTitleSuffix ? ` · ${job.seoTitleSuffix}` : '';
+  const pageTitle = `${job.title} (100% Remote${suffixPart}) – ${salaryFormatted} | Zenith Global Innovation`;
   const metaDesc =
     job.metaDescription ||
     `Remote ${job.title} (${salaryFormatted}, ${empTypeLabel}) focused on ${job.focus || 'high-impact global delivery'}. Apply directly at Zenith Global Innovation.`;
+  const keywordsList = [
+    job.title,
+    job.seoTitleSuffix,
+    `Remote ${job.title}`,
+    'Zenith Global Innovation',
+    'remote career',
+    `remote ${empTypeLabel}`,
+  ]
+    .filter(Boolean)
+    .join(', ');
 
   const jobPostingNode = {
     '@type': 'JobPosting',
@@ -157,7 +169,7 @@ export function renderJobDetailHtml(job: SeoJobEntry, options?: { isDev?: boolea
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${escapeHtml(pageTitle)}</title>
     <meta name="description" content="${escapeHtml(metaDesc)}" />
-    <meta name="keywords" content="${escapeHtml(job.title)}, remote career, executive staffing, Zenith Global Innovation, Google for Jobs, remote ${escapeHtml(empTypeLabel)}" />
+    <meta name="keywords" content="${escapeHtml(keywordsList)}" />
     <meta name="author" content="Zenith Global Innovation" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#10243e" />
@@ -209,9 +221,10 @@ export function renderJobDetailHtml(job: SeoJobEntry, options?: { isDev?: boolea
         <div style="margin-bottom: 12px; font-size: 12px; font-weight: 700; color: #2563eb; text-transform: uppercase;">
           ${escapeHtml(empTypeLabel)} · Posted ${escapeHtml(postedDateDisplay)}
         </div>
-        <h1 style="font-size: 32px; font-weight: 800; margin: 0 0 14px; color: #0f172a;">
+        <h1 style="font-size: 32px; font-weight: 800; margin: 0 0 8px; color: #0f172a;">
           ${escapeHtml(job.title)}
         </h1>
+        ${job.focus ? `<p style="font-size: 16px; font-weight: 500; color: #475569; margin: 0 0 18px; line-height: 1.55;">${escapeHtml(job.focus)}</p>` : ''}
         <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 16px 20px; margin-bottom: 24px;">
           <strong style="color: #1e3a8a; font-size: 18px;">Compensation: ${escapeHtml(salaryFormatted)}</strong>
           <div style="font-size: 13px; color: #334155; margin-top: 4px;">

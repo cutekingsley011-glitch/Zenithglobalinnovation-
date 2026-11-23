@@ -2,6 +2,11 @@ import React, { useMemo, useState, useEffect, Suspense } from 'react';
 import { api } from './lib/api';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { RecruitmentFaq } from './components/RecruitmentFaq';
+import {
+  buildHydratedRoleDetail,
+  buildJobDescriptionHtml,
+  type HydratedRoleDetail,
+} from './data/roleProfiles';
 
 const AdminDashboard = React.lazy(() => import('./AdminDashboard'));
 import {
@@ -27,13 +32,7 @@ import {
 
 type Pay = { annual: string; weekly: string; hourly: string; commission?: string };
 type Job = { id: string; title: string; sector: string; location: string; type: string; pay: Pay; postedDate: string };
-type Detail = {
-  focus: string;
-  overview: string;
-  responsibilities: string[];
-  qualifications: string[];
-  success: string;
-};
+type Detail = HydratedRoleDetail;
 
 const pay: Record<string, Pay> = {
   'Executive & Leadership Positions': { annual: '$125,000 - $285,000', weekly: '$2,400 - $5,480', hourly: '$60 - $137' },
@@ -242,69 +241,10 @@ const focus: Record<string, string> = {
   'Financial Analyst': 'financial reporting, modeling, budgeting, variance analysis and business performance insight'
 };
 
-const academicFor = (title: string, sector: string) => {
-  if (['Virtual Assistant', 'Customer Service Representative', 'Data Entry Specialist'].includes(title)) {
-    return "A minimum of a secondary-school qualification or OND/Certificate is acceptable; an HND, diploma or bachelor's degree in Business Administration, Office Administration, Communications, Management or a related discipline is an advantage.";
-  }
-  if (['Junior Developer', 'Web Designer'].includes(title)) {
-    return "A minimum of an OND/HND, diploma or bachelor's degree in Computer Science, Software Engineering, Information Technology, Web Development, Graphic Design, Interaction Design or a related technical/design discipline; equivalent professional training may also be considered.";
-  }
-  if (['Bookkeeper', 'Payroll Administrator', 'Accounts Receivable Specialist'].includes(title)) {
-    return "A minimum of an OND/HND or bachelor's degree in Accounting, Finance, Economics, Business Administration or a related discipline; accounting certifications or professional training are strongly valued.";
-  }
-  if (sector === 'Financial Services' || sector === 'Finance & Business Intelligence') {
-    return "A bachelor's degree in Accounting, Finance, Economics, Business, Mathematics, Statistics or a closely related discipline is normally required; HND/OND plus substantial relevant experience and recognized professional qualifications may be considered for appropriate positions.";
-  }
-  if (sector === 'Senior Technical Roles') {
-    return "A bachelor's degree in Computer Science, Software Engineering, Information Technology, Cybersecurity, Data Science, Mathematics, Engineering or a related technical discipline is preferred; HND/OND, recognized technical diplomas and substantial demonstrable experience may be considered for suitable roles.";
-  }
-  if (sector === 'Marketing & Creative Leadership' || sector === 'Digital Marketing Services') {
-    return "A bachelor's degree in Marketing, Mass Communication, Communications, Advertising, Public Relations, Business, Media, English or a related discipline is preferred; HND/OND or recognized professional training may be accepted where experience and a strong portfolio demonstrate equivalent capability.";
-  }
-  if (sector === 'Operations & HR Leadership' || sector === 'Administrative Solutions') {
-    return "A bachelor's degree in Business Administration, Human Resources, Management, Industrial Relations, Public Administration, Psychology or a related discipline is preferred; HND/OND or an equivalent diploma with relevant experience may be considered for appropriate positions.";
-  }
-  if (sector === 'Specialized Consulting Roles') {
-    return "A bachelor's degree in Business Administration, Management, Economics, Engineering, Information Systems, Data/Analytics, Law or another discipline relevant to the consulting specialty is preferred; HND/OND or professional qualifications plus strong consulting experience may be considered.";
-  }
-  if (sector === 'Customer Success & Sales Leadership') {
-    return "A bachelor's degree in Business Administration, Marketing, Communications, Sales, Economics, Management or a related discipline is preferred; HND/OND or equivalent professional qualifications may be considered with substantial client-facing or commercial experience.";
-  }
-  if (sector === 'Additional High-Value Roles') {
-    return "A bachelor's degree, HND or equivalent professional qualification in the discipline most relevant to the position is preferred. For specialized roles, relevant postgraduate study, professional certification or a recognized industry qualification may strengthen an application.";
-  }
-  return "A bachelor's degree, HND, OND, diploma or recognized professional qualification in a field related to the position is preferred, with equivalent practical experience considered where appropriate.";
-};
-
 const roleDetails: Record<string, Detail> = Object.fromEntries(
   Object.entries(focus).map(([title, f]) => {
     const sector = Object.entries(groups).find(([, rs]) => rs.includes(title))?.[0] || 'Additional High-Value Roles';
-    const academic = academicFor(title, sector);
-    return [
-      title,
-      {
-        focus: f,
-        overview:
-          `The ${title} is a high-impact professional opportunity focused on ${f}. You will support Zenith Global Innovation clients and distributed teams by turning business priorities into reliable, measurable outcomes. This is not simply a task-completion position: you are expected to understand the purpose behind your work, exercise sound judgment, communicate clearly, take ownership and contribute ideas that improve results. The role requires maturity, accountability and the ability to maintain professional standards while working remotely. ` +
-          `In this position, you will work with colleagues, clients and stakeholders across different time zones. Depending on the assignment, your work may include independent delivery, analysis, planning, reporting, documentation, client communication, cross-functional coordination and continuous improvement. You will be trusted to organize competing priorities, protect confidential information, meet agreed deadlines and raise important issues early. The strongest candidates will combine the right academic foundation with practical capability and a demonstrated record of dependable professional performance.`,
-        responsibilities: [
-          `Own day-to-day priorities and deliverables connected to ${f}, translating broad business objectives into practical work plans, milestones and measurable outcomes.`,
-          `Apply the specialist knowledge expected of a ${title} to analyze situations, identify opportunities or risks, make evidence-based recommendations and take appropriate action.`,
-          `Collaborate with clients, colleagues and senior stakeholders through professional written and verbal communication, keeping relevant people informed and escalating material issues promptly.`,
-          `Maintain accurate records, documentation, reports, project materials or operational information relevant to the role while protecting confidential company and client information.`,
-          `Monitor quality, performance and agreed targets; investigate gaps, solve problems and recommend practical improvements that make processes, services or products more effective.`,
-          `Work effectively in a distributed environment by managing time, meetings, deadlines and competing priorities independently while remaining accountable for agreed results.`
-        ],
-        qualifications: [
-          academic,
-          `Demonstrated professional experience relevant to ${title}, with the depth of experience expected for the seniority of the position and evidence of responsibility for real deliverables or business outcomes.`,
-          `Strong command of the tools, methods, systems and professional practices normally used in this specialty, together with a willingness to learn client-specific systems and workflows.`,
-          `Strong written and verbal communication, professional judgment, attention to detail, confidentiality and the ability to explain complex information clearly to specialist and non-specialist stakeholders.`,
-          `Ability to work independently in a remote environment, manage competing priorities, meet deadlines and maintain dependable communication across international teams and time zones.`
-        ],
-        success: `Success in this position means becoming a trusted professional partner: delivering high-quality work consistently, meeting agreed objectives, solving problems before they become larger issues, communicating with maturity and creating measurable value through ${f}.`
-      }
-    ];
+    return [title, buildHydratedRoleDetail(title, sector, f)];
   })
 );
 
@@ -445,16 +385,7 @@ export default function App() {
     const detail = roleDetails[job.title];
 
     const descriptionHtml = detail
-      ? [
-          `<p>${escapeSchemaHtml(detail.overview)}</p>`,
-          `<h3>Key Responsibilities</h3><ul>${detail.responsibilities
-            .map(item => `<li>${escapeSchemaHtml(item)}</li>`)
-            .join('')}</ul>`,
-          `<h3>Qualifications</h3><ul>${detail.qualifications
-            .map(item => `<li>${escapeSchemaHtml(item)}</li>`)
-            .join('')}</ul>`,
-          `<p>${escapeSchemaHtml(detail.success)}</p>`,
-        ].join('')
+      ? buildJobDescriptionHtml(detail)
       : `<p>${escapeSchemaHtml(job.title)} is a 100% remote position at Zenith Global Innovation.</p>`;
 
     return {
@@ -531,6 +462,11 @@ export default function App() {
   };
 
   const buildJobMetaDescription = (job: Job): string => {
+    const customMeta = roleDetails[job.title]?.metaDescription;
+    if (customMeta && customMeta.trim().length > 0) {
+      return customMeta.trim();
+    }
+
     const { min, max } = parseSalaryBounds(job.pay.annual);
     const salaryRange =
       min && max ? `$${min.toLocaleString()}–$${max.toLocaleString()}/yr` : `${job.pay.annual}/yr`;
@@ -621,12 +557,24 @@ export default function App() {
           min && max
             ? `$${min.toLocaleString()}–$${max.toLocaleString()} USD/yr`
             : `${selected.pay.annual} USD/yr`;
-        const jobTitle = `${selected.title} – Remote (${salaryFormatted}) | Zenith Global Innovation`;
+        const detail = roleDetails[selected.title];
+        const suffixPart = detail?.seoTitleSuffix ? ` · ${detail.seoTitleSuffix}` : '';
+        const jobTitle = `${selected.title} (100% Remote${suffixPart}) – ${salaryFormatted} | Zenith Global Innovation`;
         const jobDescription = buildJobMetaDescription(selected);
         const jobCanonical = `${SITE_ORIGIN}/jobs/${encodeURIComponent(slug)}`;
+        const jobKeywords = [
+          selected.title,
+          detail?.seoTitleSuffix,
+          `Remote ${selected.title}`,
+          selected.sector,
+          'Zenith Global Innovation',
+        ]
+          .filter(Boolean)
+          .join(', ');
 
         document.title = jobTitle;
         upsertMetaTag('name', 'description', jobDescription);
+        upsertMetaTag('name', 'keywords', jobKeywords);
         upsertCanonicalLink(jobCanonical);
         upsertMetaTag('property', 'og:title', jobTitle);
         upsertMetaTag('property', 'og:description', jobDescription);
@@ -697,6 +645,11 @@ export default function App() {
 
       document.title = activeMeta.title;
       upsertMetaTag('name', 'description', activeMeta.description);
+      upsertMetaTag(
+        'name',
+        'keywords',
+        'Zenith Global Innovation, remote executive jobs, global remote staffing, verified remote careers, corporate recruitment'
+      );
       upsertCanonicalLink(homeCanonical);
       upsertMetaTag('property', 'og:title', activeMeta.title);
       upsertMetaTag('property', 'og:description', activeMeta.description);
@@ -1580,7 +1533,8 @@ function JobModal({
 
   const copyDirectJobLink = () => {
     try {
-      const shareUrl = `${window.location.origin}/?job=${encodeURIComponent(job.id)}${source && source !== 'Direct' ? `&source=${encodeURIComponent(source)}` : ''}`;
+      const slug = job.title.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const shareUrl = `${window.location.origin}/jobs/${encodeURIComponent(slug)}${source && source !== 'Direct' ? `?source=${encodeURIComponent(source)}` : ''}`;
       navigator.clipboard.writeText(shareUrl);
       setCopiedDirectLink(true);
       toast('Shareable direct application link copied to clipboard!');
@@ -1783,6 +1737,11 @@ function JobModal({
                   {job.sector} · {job.type} · Posted {formatPostedDate(job.postedDate)}
                 </span>
                 <h2>{job.title}</h2>
+                {d?.focus && (
+                  <p style={{ margin: '2px 0 12px', fontSize: '14px', fontWeight: 500, color: '#475569', lineHeight: 1.5 }}>
+                    {d.focus}
+                  </p>
+                )}
               </div>
               <button
                 type="button"
@@ -1800,7 +1759,15 @@ function JobModal({
                 {copiedDirectLink ? '✓ Copied Link!' : '📋 Share Job Link'}
               </button>
             </div>
-            <p className="lead">{d?.overview}</p>
+            {d?.overview
+              ?.split(/\n\s*\n/)
+              .map(p => p.trim())
+              .filter(Boolean)
+              .map((paragraph, idx) => (
+                <p key={idx} className="lead" style={{ marginBottom: idx === 0 ? '12px' : '4px' }}>
+                  {paragraph}
+                </p>
+              ))}
 
             <div className="salary">
               <b>
@@ -1838,6 +1805,30 @@ function JobModal({
                 ))}
               </ul>
             </section>
+
+            {d?.deliverables && d.deliverables.length > 0 && (
+              <section>
+                <h4>Core Focus Areas &amp; Deliverables</h4>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                  {d.deliverables.map(item => (
+                    <span
+                      key={item}
+                      style={{
+                        background: '#f8fafc',
+                        border: '1px solid #cbd5e1',
+                        borderRadius: '6px',
+                        padding: '6px 12px',
+                        fontSize: '12px',
+                        fontWeight: 600,
+                        color: '#1e293b',
+                      }}
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </section>
+            )}
 
             <section>
               <h4>What success looks like</h4>
