@@ -27,6 +27,20 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "job",
+          "value": "(?<jobslug>.+)"
+        }
+      ],
+      "destination": "/jobs/:jobslug",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/sitemap.xml",
@@ -37,14 +51,8 @@
       "destination": "/robots.txt"
     },
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "job"
-        }
-      ],
-      "destination": "/api/index"
+      "source": "/jobs/:slug/",
+      "destination": "/api/index?job=:slug"
     },
     {
       "source": "/jobs/:slug",
