@@ -79,7 +79,7 @@ export const RECRUITMENT_FAQS: FaqItem[] = [
     id: 'zero-applicant-fees',
     question: 'Does Zenith Global Innovation charge any fees to applicants?',
     answer:
-      'No. Zenith Global Innovation never charges candidates fees to apply, undergo vetting, access assessments, or participate in interviews. All executive search and remote staffing fees are paid exclusively by our enterprise client organizations. Official correspondence is issued only through our verified portal and zenithglobalinnovationhq@protonmail.com.',
+      'No. Zenith Global Innovation never charges candidates fees to apply, undergo vetting, access assessments, or participate in interviews. All executive search and remote staffing fees are paid exclusively by our enterprise client organizations. Official correspondence is issued only through our verified portal, info@zenithglobalinnovation.com.ng, and zenithglobalinnovationhq@protonmail.com.',
     category: 'Application Process',
     contexts: ['all', 'seekers', 'careers', 'contact', 'home'],
     priority: 5,

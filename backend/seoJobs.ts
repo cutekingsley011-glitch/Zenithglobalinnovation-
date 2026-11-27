@@ -241,8 +241,11 @@ export function renderJobDetailHtml(job: SeoJobEntry, options?: { isDev?: boolea
           <p style="margin: 0 0 10px; font-size: 13px; color: #475569;">
             Google Cloud Partner Verified · Meta Verified Business · BBB Accredited Business (A+ Rating) · 256-Bit SSL Encrypted Intake
           </p>
-          <p style="margin: 0; font-size: 12.5px; color: #64748b;">
+          <p style="margin: 0 0 8px; font-size: 12.5px; color: #64748b;">
             Offices: New York (245 West 29th Street, 1350 Avenue of the Americas, 400 Park Avenue South) · London (82 Great Eastern Street, 152 City Road) · Singapore (10 Marina Boulevard, 1 Raffles Place) · Toronto (88 Queen's Quay West, 199 Bay Street)
+          </p>
+          <p style="margin: 0; font-size: 12.5px; color: #475569;">
+            Official Contacts: <a href="mailto:info@zenithglobalinnovation.com.ng" style="color: #2563eb; text-decoration: none;">info@zenithglobalinnovation.com.ng</a> · <a href="mailto:zenithglobalinnovationhq@protonmail.com" style="color: #2563eb; text-decoration: none;">zenithglobalinnovationhq@protonmail.com</a>
           </p>
         </section>
       </main>

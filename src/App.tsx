@@ -991,10 +991,11 @@ export default function App() {
         </div>
 
         <div className="footer-contact">
-          <strong>Management & General Enquiries</strong>
-          <a href="mailto:zenithglobalinnovationhq@protonmail.com">zenithglobalinnovationhq@protonmail.com</a>
+          <strong>Management &amp; General Enquiries</strong>
+          <a href="mailto:info@zenithglobalinnovation.com.ng" style={{ display: 'block', marginBottom: '4px' }}>info@zenithglobalinnovation.com.ng</a>
+          <a href="mailto:zenithglobalinnovationhq@protonmail.com" style={{ display: 'block', fontSize: '12.5px', color: '#475569' }}>zenithglobalinnovationhq@protonmail.com</a>
           <small>
-            Official company contact · General enquiries · Candidate records, complaints & compliance correspondence
+            Official company contacts · General enquiries · Candidate records, complaints &amp; compliance correspondence
           </small>
         </div>
 
@@ -1691,6 +1692,7 @@ function JobModal({
             </div>
             <p className="note">
               Please retain your reference number for all future correspondence. For management, complaints or general enquiries, contact{' '}
+              <a href="mailto:info@zenithglobalinnovation.com.ng">info@zenithglobalinnovation.com.ng</a> or{' '}
               <a href="mailto:zenithglobalinnovationhq@protonmail.com">zenithglobalinnovationhq@protonmail.com</a>.
             </p>
             <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px', margin: '20px 0', textAlign: 'left' }}>
@@ -2796,8 +2798,9 @@ function CookiePolicy({ go }: { go: (p: string) => void }) {
                 If you have questions regarding this Cookie Policy, your privacy rights, or request deletion of your applicant records, please contact our Legal & Privacy Directorate:
               </p>
               <div style={{ marginTop: '12px', background: '#f8fafc', padding: '16px', borderRadius: '10px', border: '1px solid #e2e8f0', fontSize: '13px' }}>
-                <strong>Zenith Global Innovation Legal & Compliance</strong><br />
-                Email: <a href="mailto:zenithglobalinnovationhq@protonmail.com" style={{ color: '#2563eb', textDecoration: 'none' }}>zenithglobalinnovationhq@protonmail.com</a><br />
+                <strong>Zenith Global Innovation Legal &amp; Compliance</strong><br />
+                Official Email: <a href="mailto:info@zenithglobalinnovation.com.ng" style={{ color: '#2563eb', textDecoration: 'none' }}>info@zenithglobalinnovation.com.ng</a><br />
+                Direct Compliance Desk: <a href="mailto:zenithglobalinnovationhq@protonmail.com" style={{ color: '#2563eb', textDecoration: 'none' }}>zenithglobalinnovationhq@protonmail.com</a><br />
                 Headquarters: New York, NY · United States<br />
                 Operations: London · Singapore · Toronto
               </div>
@@ -2903,7 +2906,8 @@ function PrivacyPolicy({ go }: { go: (p: string) => void }) {
               </p>
               <div style={{ marginTop: '12px', background: '#f8fafc', padding: '16px', borderRadius: '10px', border: '1px solid #e2e8f0', fontSize: '13px' }}>
                 <strong>Zenith Global Innovation — Data Protection Office</strong><br />
-                Email: <a href="mailto:zenithglobalinnovationhq@protonmail.com" style={{ color: '#2563eb', textDecoration: 'none' }}>zenithglobalinnovationhq@protonmail.com</a><br />
+                Official Email: <a href="mailto:info@zenithglobalinnovation.com.ng" style={{ color: '#2563eb', textDecoration: 'none' }}>info@zenithglobalinnovation.com.ng</a><br />
+                Direct Privacy Desk: <a href="mailto:zenithglobalinnovationhq@protonmail.com" style={{ color: '#2563eb', textDecoration: 'none' }}>zenithglobalinnovationhq@protonmail.com</a><br />
                 Headquarters: 245 West 29th Street, Suite 1204, New York, NY 10001, USA<br />
                 Regional Operations: London · Singapore · Toronto
               </div>
@@ -2999,7 +3003,8 @@ function TermsOfService({ go }: { go: (p: string) => void }) {
               </p>
               <div style={{ marginTop: '12px', background: '#f8fafc', padding: '16px', borderRadius: '10px', border: '1px solid #e2e8f0', fontSize: '13px' }}>
                 <strong>Zenith Global Innovation — Legal &amp; Compliance</strong><br />
-                Email: <a href="mailto:zenithglobalinnovationhq@protonmail.com" style={{ color: '#2563eb', textDecoration: 'none' }}>zenithglobalinnovationhq@protonmail.com</a><br />
+                Official Email: <a href="mailto:info@zenithglobalinnovation.com.ng" style={{ color: '#2563eb', textDecoration: 'none' }}>info@zenithglobalinnovation.com.ng</a><br />
+                Direct Legal Desk: <a href="mailto:zenithglobalinnovationhq@protonmail.com" style={{ color: '#2563eb', textDecoration: 'none' }}>zenithglobalinnovationhq@protonmail.com</a><br />
                 Headquarters: New York, NY · United States
               </div>
             </div>
@@ -3041,11 +3046,14 @@ function Contact({ go }: { go: (p: string) => void }) {
       <section className="section contact">
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <div>
-            <b style={{ color: '#0f172a', fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Official Company Email</b>
-            <a href="mailto:zenithglobalinnovationhq@protonmail.com" style={{ display: 'block', fontSize: '15px', color: '#2563eb', fontWeight: 600, marginTop: '4px', textDecoration: 'none' }}>
+            <b style={{ color: '#0f172a', fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Official Company Emails</b>
+            <a href="mailto:info@zenithglobalinnovation.com.ng" style={{ display: 'block', fontSize: '15px', color: '#2563eb', fontWeight: 700, marginTop: '6px', textDecoration: 'none' }}>
+              info@zenithglobalinnovation.com.ng
+            </a>
+            <a href="mailto:zenithglobalinnovationhq@protonmail.com" style={{ display: 'block', fontSize: '14px', color: '#2563eb', fontWeight: 600, marginTop: '4px', textDecoration: 'none' }}>
               zenithglobalinnovationhq@protonmail.com
             </a>
-            <span style={{ fontSize: '12px', color: '#64748b', display: 'block', marginTop: '4px' }}>
+            <span style={{ fontSize: '12px', color: '#64748b', display: 'block', marginTop: '6px' }}>
               Official correspondence for global recruitment, general inquiries, complaints, and candidate records.
             </span>
           </div>
@@ -3346,6 +3354,10 @@ function TrackApplication({
                 </p>
                 <div style={{ marginTop: '12px', fontSize: '12px' }}>
                   Need assistance? Contact{' '}
+                  <a href="mailto:info@zenithglobalinnovation.com.ng" style={{ color: '#2563eb', fontWeight: 700 }}>
+                    info@zenithglobalinnovation.com.ng
+                  </a>{' '}
+                  or{' '}
                   <a href="mailto:zenithglobalinnovationhq@protonmail.com" style={{ color: '#2563eb', fontWeight: 700 }}>
                     zenithglobalinnovationhq@protonmail.com
                   </a>
@@ -3619,10 +3631,13 @@ function TrackApplication({
                 </div>
                 <div>
                   <small style={{ fontSize: '10px', textTransform: 'uppercase', color: '#64748b', fontWeight: 700, letterSpacing: '0.05em' }}>
-                    Official Recruitment Contact
+                    Official Recruitment Contacts
                   </small>
-                  <p style={{ margin: '4px 0 0', fontSize: '12px' }}>
-                    <a href="mailto:zenithglobalinnovationhq@protonmail.com" style={{ color: '#2563eb', textDecoration: 'none' }}>
+                  <p style={{ margin: '4px 0 0', fontSize: '12px', lineHeight: 1.5 }}>
+                    <a href="mailto:info@zenithglobalinnovation.com.ng" style={{ color: '#2563eb', textDecoration: 'none', display: 'block' }}>
+                      info@zenithglobalinnovation.com.ng
+                    </a>
+                    <a href="mailto:zenithglobalinnovationhq@protonmail.com" style={{ color: '#475569', textDecoration: 'none', display: 'block' }}>
                       zenithglobalinnovationhq@protonmail.com
                     </a>
                   </p>

@@ -1231,7 +1231,7 @@ var RECRUITMENT_FAQS = [
   {
     id: "zero-applicant-fees",
     question: "Does Zenith Global Innovation charge any fees to applicants?",
-    answer: "No. Zenith Global Innovation never charges candidates fees to apply, undergo vetting, access assessments, or participate in interviews. All executive search and remote staffing fees are paid exclusively by our enterprise client organizations. Official correspondence is issued only through our verified portal and zenithglobalinnovationhq@protonmail.com.",
+    answer: "No. Zenith Global Innovation never charges candidates fees to apply, undergo vetting, access assessments, or participate in interviews. All executive search and remote staffing fees are paid exclusively by our enterprise client organizations. Official correspondence is issued only through our verified portal, info@zenithglobalinnovation.com.ng, and zenithglobalinnovationhq@protonmail.com.",
     category: "Application Process",
     contexts: ["all", "seekers", "careers", "contact", "home"],
     priority: 5,
@@ -1776,7 +1776,7 @@ async function sendSystemEmail(options) {
   }
   if (resendKey) {
     try {
-      const fromEmail = process.env.RESEND_FROM_EMAIL || "Zenith Global Innovation <intake@zenithglobalinnovation.com.ng>";
+      const fromEmail = process.env.RESEND_FROM_EMAIL || "Zenith Global Innovation <info@zenithglobalinnovation.com.ng>";
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
@@ -1785,6 +1785,7 @@ async function sendSystemEmail(options) {
         },
         body: JSON.stringify({
           from: fromEmail,
+          reply_to: "info@zenithglobalinnovation.com.ng",
           to: [options.to],
           subject: options.subject,
           html: options.htmlContent
@@ -1814,7 +1815,7 @@ async function sendSystemEmail(options) {
         body: JSON.stringify({
           sender: {
             name: "Zenith Global Innovation",
-            email: "zenithglobalinnovationhq@protonmail.com"
+            email: "info@zenithglobalinnovation.com.ng"
           },
           to: [{ email: options.to, name: options.name || options.to }],
           subject: options.subject,
@@ -1860,7 +1861,7 @@ async function sendStatusUpdateEmail(applicantEmail, applicantName, role, refere
     const defaultContact = channel === "Zangi" ? "5135448181" : channel === "WhatsApp" ? "+1 (800) 492-3684" : "@Alexander_caldwell1";
     const contact = interviewContact && interviewContact !== "@ZenithTalentLead" ? interviewContact : defaultContact;
     const deadline = interviewDeadline || "48 hours";
-    let directLink = "mailto:zenithglobalinnovationhq@protonmail.com";
+    let directLink = "mailto:info@zenithglobalinnovation.com.ng";
     const channelLower = channel.toLowerCase();
     if (channelLower.includes("telegram")) {
       const handleClean = contact.replace("@", "").trim();
@@ -1967,7 +1968,7 @@ async function sendStatusUpdateEmail(applicantEmail, applicantName, role, refere
     <div style="border-top:1px solid #e2e8f0;padding-top:20px;font-size:12px;color:#64748b">
       <p style="margin:0 0 4px"><strong>Zenith Global Innovation Recruitment Directorate</strong></p>
       <p style="margin:0 0 4px">Headquarters: New York, USA \xB7 London \xB7 Singapore \xB7 Toronto</p>
-      <p style="margin:0">Official Contact: <a href="mailto:zenithglobalinnovationhq@protonmail.com" style="color:#2563eb;text-decoration:none">zenithglobalinnovationhq@protonmail.com</a></p>
+      <p style="margin:0">Official Contacts: <a href="mailto:info@zenithglobalinnovation.com.ng" style="color:#2563eb;text-decoration:none">info@zenithglobalinnovation.com.ng</a> \xB7 <a href="mailto:zenithglobalinnovationhq@protonmail.com" style="color:#2563eb;text-decoration:none">zenithglobalinnovationhq@protonmail.com</a></p>
     </div>
   </div>
 </div>`;
@@ -1990,7 +1991,7 @@ async function sendStatusUpdateEmail(applicantEmail, applicantName, role, refere
     </div>
     ${customNote ? `<div style="padding:16px;background:#eff6ff;border-left:4px solid #2563eb;margin-bottom:20px;border-radius:4px"><strong style="display:block;margin-bottom:6px;color:#1e40af;font-size:13px">Recruitment Team Note:</strong><p style="margin:0;color:#1e3a8a;font-size:13px;line-height:1.6">${customNote}</p></div>` : ""}
     <p style="font-size:13px;color:#64748b;line-height:1.6">You can check the live progress of your application at any time using your application reference code on our portal.</p>
-    <p style="font-size:13px;color:#64748b;line-height:1.6">For management or general enquiries, contact <a href="mailto:zenithglobalinnovationhq@protonmail.com" style="color:#2563eb;text-decoration:none">zenithglobalinnovationhq@protonmail.com</a>.</p>
+    <p style="font-size:13px;color:#64748b;line-height:1.6">For management or general enquiries, contact <a href="mailto:info@zenithglobalinnovation.com.ng" style="color:#2563eb;text-decoration:none">info@zenithglobalinnovation.com.ng</a> or <a href="mailto:zenithglobalinnovationhq@protonmail.com" style="color:#2563eb;text-decoration:none">zenithglobalinnovationhq@protonmail.com</a>.</p>
     <div style="border-top:1px solid #e2e8f0;padding-top:16px;margin-top:20px;font-size:12px;color:#64748b">
       <strong>Talent Acquisition Directorate</strong><br>Zenith Global Innovation
     </div>
@@ -2446,7 +2447,7 @@ apiRouter.post("/applications", rateLimiter("submit-app", 12, 15 * 60 * 1e3), as
       status: "Application Received",
       submittedAt,
       estimatedResponseDate: responseBy,
-      companyEmail: "zenithglobalinnovationhq@protonmail.com",
+      companyEmail: "info@zenithglobalinnovation.com.ng",
       emailSent: false,
       emailError: ""
     };
@@ -2513,7 +2514,7 @@ apiRouter.post("/applications", rateLimiter("submit-app", 12, 15 * 60 * 1e3), as
 
     <div style="border-top:1px solid #e2e8f0;padding-top:20px;margin-top:28px">
       <p style="font-size:11px;color:#64748b;line-height:1.6;margin:0 0 10px">
-        Official corporate communications: <a href="mailto:zenithglobalinnovationhq@protonmail.com" style="color:#2563eb;text-decoration:none">zenithglobalinnovationhq@protonmail.com</a><br>
+        Official corporate communications: <a href="mailto:info@zenithglobalinnovation.com.ng" style="color:#2563eb;text-decoration:none">info@zenithglobalinnovation.com.ng</a> \xB7 <a href="mailto:zenithglobalinnovationhq@protonmail.com" style="color:#2563eb;text-decoration:none">zenithglobalinnovationhq@protonmail.com</a><br>
         Zenith Global Innovation \xB7 International Human Capital Management
       </p>
       <p style="font-size:10px;color:#94a3b8;margin:0">
@@ -2554,7 +2555,7 @@ apiRouter.post("/applications", rateLimiter("submit-app", 12, 15 * 60 * 1e3), as
       submittedAt,
       estimatedResponseDate: responseBy,
       expectedTimeline: "3-5 business days",
-      companyEmail: "zenithglobalinnovationhq@protonmail.com",
+      companyEmail: "info@zenithglobalinnovation.com.ng",
       emailSent,
       emailError: emailSent ? "" : emailError
     });
@@ -2585,7 +2586,7 @@ apiRouter.get("/applications/:reference", async (req, res) => {
       interviewChannel: item.interviewChannel,
       interviewContact: item.interviewContact,
       interviewDeadline: item.interviewDeadline,
-      companyEmail: "zenithglobalinnovationhq@protonmail.com"
+      companyEmail: "info@zenithglobalinnovation.com.ng"
     });
   } catch (err) {
     res.status(500).json({ message: err?.message || "Error querying application" });
@@ -2681,7 +2682,7 @@ apiRouter.post("/job-alerts", async (req, res) => {
     <p>Your Zenith Global Innovation job alert is now active.</p>
     <p><strong>Category:</strong> ${String(b.category || "All roles")}<br><strong>Country:</strong> ${String(b.country || "Any country")}</p>
     <p>We will use this subscription to notify you when relevant opportunities become available.</p>
-    <p>For enquiries: <a href="mailto:zenithglobalinnovationhq@protonmail.com">zenithglobalinnovationhq@protonmail.com</a></p>
+    <p>For enquiries: <a href="mailto:info@zenithglobalinnovation.com.ng">info@zenithglobalinnovation.com.ng</a> \xB7 <a href="mailto:zenithglobalinnovationhq@protonmail.com">zenithglobalinnovationhq@protonmail.com</a></p>
   </div>
 </div>`;
       const res2 = await sendSystemEmail({
@@ -2729,7 +2730,7 @@ var seoJobsData_default = {
     image: "https://www.zenithglobalinnovation.com.ng/og-image.jpg",
     foundingDate: "2019",
     description: "International corporate recruitment and remote staffing partner connecting thoroughly vetted professionals with companies worldwide.",
-    email: "zenithglobalinnovationhq@protonmail.com",
+    email: "info@zenithglobalinnovation.com.ng",
     address: [
       {
         "@type": "PostalAddress",
@@ -2830,6 +2831,26 @@ var seoJobsData_default = {
         "@type": "Organization",
         name: "Meta Business Partner Network",
         sameAs: "https://www.facebook.com/business/partner-directory"
+      }
+    ],
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: "info@zenithglobalinnovation.com.ng",
+        url: "https://www.zenithglobalinnovation.com.ng/?page=contact",
+        availableLanguage: [
+          "English"
+        ]
+      },
+      {
+        "@type": "ContactPoint",
+        contactType: "recruitment",
+        email: "zenithglobalinnovationhq@protonmail.com",
+        url: "https://www.zenithglobalinnovation.com.ng/?page=careers",
+        availableLanguage: [
+          "English"
+        ]
       }
     ]
   },
@@ -8311,7 +8332,7 @@ var builtAssets_default = {
     "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
   ],
   jsSrcs: [
-    "/assets/index-BemJeTpR.js"
+    "/assets/index-D1WlCJ7Q.js"
   ]
 };
 
@@ -8490,8 +8511,11 @@ function renderJobDetailHtml(job, options) {
           <p style="margin: 0 0 10px; font-size: 13px; color: #475569;">
             Google Cloud Partner Verified \xB7 Meta Verified Business \xB7 BBB Accredited Business (A+ Rating) \xB7 256-Bit SSL Encrypted Intake
           </p>
-          <p style="margin: 0; font-size: 12.5px; color: #64748b;">
+          <p style="margin: 0 0 8px; font-size: 12.5px; color: #64748b;">
             Offices: New York (245 West 29th Street, 1350 Avenue of the Americas, 400 Park Avenue South) \xB7 London (82 Great Eastern Street, 152 City Road) \xB7 Singapore (10 Marina Boulevard, 1 Raffles Place) \xB7 Toronto (88 Queen's Quay West, 199 Bay Street)
+          </p>
+          <p style="margin: 0; font-size: 12.5px; color: #475569;">
+            Official Contacts: <a href="mailto:info@zenithglobalinnovation.com.ng" style="color: #2563eb; text-decoration: none;">info@zenithglobalinnovation.com.ng</a> \xB7 <a href="mailto:zenithglobalinnovationhq@protonmail.com" style="color: #2563eb; text-decoration: none;">zenithglobalinnovationhq@protonmail.com</a>
           </p>
         </section>
       </main>

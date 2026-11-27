@@ -531,7 +531,7 @@ export async function sendSystemEmail(options: {
   // 1. Prioritize Resend (100 daily limit, instant delivery)
   if (resendKey) {
     try {
-      const fromEmail = process.env.RESEND_FROM_EMAIL || 'Zenith Global Innovation <intake@zenithglobalinnovation.com.ng>';
+      const fromEmail = process.env.RESEND_FROM_EMAIL || 'Zenith Global Innovation <info@zenithglobalinnovation.com.ng>';
       const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
@@ -540,6 +540,7 @@ export async function sendSystemEmail(options: {
         },
         body: JSON.stringify({
           from: fromEmail,
+          reply_to: 'info@zenithglobalinnovation.com.ng',
           to: [options.to],
           subject: options.subject,
           html: options.htmlContent,
@@ -573,7 +574,7 @@ export async function sendSystemEmail(options: {
         body: JSON.stringify({
           sender: {
             name: 'Zenith Global Innovation',
-            email: 'zenithglobalinnovationhq@protonmail.com',
+            email: 'info@zenithglobalinnovation.com.ng',
           },
           to: [{ email: options.to, name: options.name || options.to }],
           subject: options.subject,
@@ -635,7 +636,7 @@ export async function sendStatusUpdateEmail(
     const deadline = interviewDeadline || '48 hours';
 
     // Build direct click link
-    let directLink = 'mailto:zenithglobalinnovationhq@protonmail.com';
+    let directLink = 'mailto:info@zenithglobalinnovation.com.ng';
     const channelLower = channel.toLowerCase();
     if (channelLower.includes('telegram')) {
       const handleClean = contact.replace('@', '').trim();
@@ -745,7 +746,7 @@ export async function sendStatusUpdateEmail(
     <div style="border-top:1px solid #e2e8f0;padding-top:20px;font-size:12px;color:#64748b">
       <p style="margin:0 0 4px"><strong>Zenith Global Innovation Recruitment Directorate</strong></p>
       <p style="margin:0 0 4px">Headquarters: New York, USA · London · Singapore · Toronto</p>
-      <p style="margin:0">Official Contact: <a href="mailto:zenithglobalinnovationhq@protonmail.com" style="color:#2563eb;text-decoration:none">zenithglobalinnovationhq@protonmail.com</a></p>
+      <p style="margin:0">Official Contacts: <a href="mailto:info@zenithglobalinnovation.com.ng" style="color:#2563eb;text-decoration:none">info@zenithglobalinnovation.com.ng</a> · <a href="mailto:zenithglobalinnovationhq@protonmail.com" style="color:#2563eb;text-decoration:none">zenithglobalinnovationhq@protonmail.com</a></p>
     </div>
   </div>
 </div>`;
@@ -769,7 +770,7 @@ export async function sendStatusUpdateEmail(
     </div>
     ${customNote ? `<div style="padding:16px;background:#eff6ff;border-left:4px solid #2563eb;margin-bottom:20px;border-radius:4px"><strong style="display:block;margin-bottom:6px;color:#1e40af;font-size:13px">Recruitment Team Note:</strong><p style="margin:0;color:#1e3a8a;font-size:13px;line-height:1.6">${customNote}</p></div>` : ''}
     <p style="font-size:13px;color:#64748b;line-height:1.6">You can check the live progress of your application at any time using your application reference code on our portal.</p>
-    <p style="font-size:13px;color:#64748b;line-height:1.6">For management or general enquiries, contact <a href="mailto:zenithglobalinnovationhq@protonmail.com" style="color:#2563eb;text-decoration:none">zenithglobalinnovationhq@protonmail.com</a>.</p>
+    <p style="font-size:13px;color:#64748b;line-height:1.6">For management or general enquiries, contact <a href="mailto:info@zenithglobalinnovation.com.ng" style="color:#2563eb;text-decoration:none">info@zenithglobalinnovation.com.ng</a> or <a href="mailto:zenithglobalinnovationhq@protonmail.com" style="color:#2563eb;text-decoration:none">zenithglobalinnovationhq@protonmail.com</a>.</p>
     <div style="border-top:1px solid #e2e8f0;padding-top:16px;margin-top:20px;font-size:12px;color:#64748b">
       <strong>Talent Acquisition Directorate</strong><br>Zenith Global Innovation
     </div>
@@ -1290,7 +1291,7 @@ apiRouter.post('/applications', rateLimiter('submit-app', 12, 15 * 60 * 1000), a
       status: 'Application Received',
       submittedAt,
       estimatedResponseDate: responseBy,
-      companyEmail: 'zenithglobalinnovationhq@protonmail.com',
+      companyEmail: 'info@zenithglobalinnovation.com.ng',
       emailSent: false,
       emailError: '',
     };
@@ -1361,7 +1362,7 @@ apiRouter.post('/applications', rateLimiter('submit-app', 12, 15 * 60 * 1000), a
 
     <div style="border-top:1px solid #e2e8f0;padding-top:20px;margin-top:28px">
       <p style="font-size:11px;color:#64748b;line-height:1.6;margin:0 0 10px">
-        Official corporate communications: <a href="mailto:zenithglobalinnovationhq@protonmail.com" style="color:#2563eb;text-decoration:none">zenithglobalinnovationhq@protonmail.com</a><br>
+        Official corporate communications: <a href="mailto:info@zenithglobalinnovation.com.ng" style="color:#2563eb;text-decoration:none">info@zenithglobalinnovation.com.ng</a> · <a href="mailto:zenithglobalinnovationhq@protonmail.com" style="color:#2563eb;text-decoration:none">zenithglobalinnovationhq@protonmail.com</a><br>
         Zenith Global Innovation · International Human Capital Management
       </p>
       <p style="font-size:10px;color:#94a3b8;margin:0">
@@ -1407,7 +1408,7 @@ apiRouter.post('/applications', rateLimiter('submit-app', 12, 15 * 60 * 1000), a
       submittedAt,
       estimatedResponseDate: responseBy,
       expectedTimeline: '3-5 business days',
-      companyEmail: 'zenithglobalinnovationhq@protonmail.com',
+      companyEmail: 'info@zenithglobalinnovation.com.ng',
       emailSent,
       emailError: emailSent ? '' : emailError,
     });
@@ -1448,7 +1449,7 @@ apiRouter.get('/applications/:reference', async (req: Request, res: Response) =>
       interviewChannel: item.interviewChannel,
       interviewContact: item.interviewContact,
       interviewDeadline: item.interviewDeadline,
-      companyEmail: 'zenithglobalinnovationhq@protonmail.com',
+      companyEmail: 'info@zenithglobalinnovation.com.ng',
     });
   } catch (err: any) {
     res.status(500).json({ message: err?.message || 'Error querying application' });
@@ -1555,7 +1556,7 @@ apiRouter.post('/job-alerts', async (req: Request, res: Response) => {
     <p>Your Zenith Global Innovation job alert is now active.</p>
     <p><strong>Category:</strong> ${String(b.category || 'All roles')}<br><strong>Country:</strong> ${String(b.country || 'Any country')}</p>
     <p>We will use this subscription to notify you when relevant opportunities become available.</p>
-    <p>For enquiries: <a href="mailto:zenithglobalinnovationhq@protonmail.com">zenithglobalinnovationhq@protonmail.com</a></p>
+    <p>For enquiries: <a href="mailto:info@zenithglobalinnovation.com.ng">info@zenithglobalinnovation.com.ng</a> · <a href="mailto:zenithglobalinnovationhq@protonmail.com">zenithglobalinnovationhq@protonmail.com</a></p>
   </div>
 </div>`;
       const res = await sendSystemEmail({
